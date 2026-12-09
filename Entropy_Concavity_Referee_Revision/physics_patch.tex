@@ -1,0 +1,104 @@
+% ======================================================================
+% MINIMAL PHYSICS-ORIENTED PATCH. Nothing in sections 3-9 is changed.
+% 1) replace the abstract   2) add the paragraph in Sec. 1
+% 3) insert the new subsection at the end of Sec. 8 (before Sec. 9)
+% 4) add one sentence to Sec. 10   5) add the two references
+% ======================================================================
+
+% ---------------------------------------------------------------- (1)
+\begin{abstract}
+We study entropy concavity for the collisional mixing of two independently
+prepared, partially thermalized one-dimensional states relaxing toward a
+Gaussian equilibrium. A partially thermalized state is modeled by
+$X_q=\sqrt{q}\,X+\sqrt{1-q}\,G$, with $G$ Gaussian bath noise and $q$ the
+retained signal fraction. Two such copies, mixed by a rotation with
+$t=\sin^2\theta$, are the velocities of a Kac collision or two lossy
+quadratures meeting at a beam splitter; we ask when the entropy
+$h(\sqrt{1-t}\,X_q+\sqrt{t}\,Y_q)$ is concave in $t$. The problem is motivated by
+entropy geometry along Ornstein--Uhlenbeck/Fokker--Planck relaxation, where the
+relative score is the thermodynamic force and relative Fisher information is
+the entropy-production rate. We derive an exact symmetric endpoint-curvature
+formula, separating a nonnegative Ornstein--Uhlenbeck restoring term from a
+fourth-cumulant correction, and extend it to generalized-Gaussian states
+$e^{-a|x|^p}$ for $p>3/2$. For half thermalization of a symmetric log-concave
+input, posterior-variance identities confine any endpoint obstruction to two
+explicitly bounded near-equilibrium sectors. We give spectral and MMSE
+reformulations of the auxiliary inequality $A\ge 2\delta$ and prove it in an
+explicit nonlinear neighborhood of equilibrium. For the leading kurtosis
+(fourth-Hermite) mode $p_a=\varphi(1+a\,\mathrm{He}_4)$, $0<a\le10^{-2}$, we
+prove strict entropy concavity for every $0<t<1$ and every $0<q\le5/8$, and
+show that to leading order the concavity margin is $16\,[1-3t(1-t)]$ times the
+free-energy distance of the thermalized state from equilibrium. Numerical
+searches over broader log-concave families are supporting evidence only.
+\end{abstract}
+
+% ---------------------------------------------------------------- (2)
+% Add at the end of Sec. 1 (before the roadmap paragraph "The rest of the paper").
+\paragraph{Physical realizations.}
+The mixing in (1.4) is a rotation of the pair $(X_q,Y_q)$,
+$(\sqrt{1-t}X_q+\sqrt{t}Y_q,\,-\sqrt{t}X_q+\sqrt{1-t}Y_q)$, with
+$t=\sin^2\theta$. In Kac's one-dimensional collision model~\cite{Kac1956} it is
+an energy-conserving collision at angle $\theta$, and $F_q(t)$ is the entropy of the
+post-collision velocity marginal; since $F_q(t)=F_q(1-t)$ for symmetric inputs,
+concavity says this entropy is unimodal in the collision angle with its maximum
+at $\theta=\pi/4$. Equally, $X_q=\sqrt{q}X+\sqrt{1-q}G$ is the quadrature
+marginal of a pure-loss channel of transmissivity $q$ (vacuum environment noise
+$G$), and (1.4) is the output quadrature of a beam splitter fed by two such
+independent inputs. We use only these marginal laws, so no Wigner-function
+positivity is required.
+
+% ---------------------------------------------------------------- (3)
+% Insert at the end of Sec. 8, after the paragraph on Gaussian scale mixtures.
+\subsection*{Physical interpretation: curvature margin and free-energy distance}
+For $f_a=\varphi(1+a\,\mathrm{He}_4)$ one has $\kappa_4=24a$, so the admissible range
+$a\le10^{-2}$ corresponds to excess kurtosis up to $0.24$ (a Sonine-type
+correction of the size met in weakly non-Maxwellian gases; the numerical
+coefficient depends on the Sonine normalization). After $q$-smoothing the
+relative density of one copy is $1+\epsilon\,\mathrm{He}_4$, $\epsilon=aq^2$,
+and its free-energy distance from equilibrium is
+\begin{equation}
+D_q:=D(p_q\Vert\varphi)=\tfrac12\epsilon^2\,\mathbb{E}_\varphi[\mathrm{He}_4^2]+O(\epsilon^3)
+=12\,\epsilon^2+O(\epsilon^3).
+\end{equation}
+
+\begin{proposition}[Leading-order curvature--free-energy relation]
+With $z=t(1-t)$, for $0<t<1$ and $0<\epsilon\le 1/256$,
+\begin{equation}
+F''_{a,q}(t)=-16\,(1-3z)\,D_q+O(\epsilon^3),\qquad
+\tfrac14\le 1-3z\le 1 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+By (8.10) and (8.15), $F''=-192\,\epsilon^2(1-3z)+O(\epsilon^3)$, and
+$192=16\cdot12$.
+\end{proof}
+
+Thus the concavity margin ranges from $16D_q$ at the endpoints to $4D_q$ at
+$t=1/2$. Along Ornstein--Uhlenbeck relaxation, $q=e^{-2\tau}$ gives
+$D_q\propto e^{-8\tau}$, and de Bruijn's identity
+$\dot D=-\mathbb{E}[s^2]$ with $\mathbb{E}[s^2]=96\epsilon^2=8D_q$ gives entropy production
+$\sigma=8D_q$ to leading order: the margin is slaved to the free-energy
+distance and decays at the same rate. We checked the relation by direct
+numerical convolution; the ratio of the computed $F''$ to $-16(1-3z)D_q$
+tends to $1$ as $\epsilon\to0$ (e.g.\ $0.96$ at $t=1/2$, $\epsilon=2.5\times10^{-3}$)
+with a relative correction of roughly $-15\epsilon$.
+
+\begin{remark}
+The proof of Theorem 8.1 depends on $q$ only through $\epsilon=aq^2$, so it
+applies equally to $q=1$ with $a\le1/256$. Gaussian noise thus acts here by
+reducing the effective amplitude toward equilibrium; we do not claim the
+unthermalized family fails to be concave, and the range $q\le5/8$ reflects
+the constants of the certificate rather than a sharp threshold.
+\end{remark}
+
+% ---------------------------------------------------------------- (4)
+% Add to Sec. 10, end of the second paragraph:
+%   "Physically, the curvature margin near equilibrium is proportional to the
+%    free-energy distance, so it is lost only at equilibrium itself."
+
+% ---------------------------------------------------------------- (5)
+\bibitem{Kac1956} M. Kac, Foundations of kinetic theory, in \emph{Proc. Third
+Berkeley Symp. Math. Statist. Probab.}, Vol.~3, Univ. California Press (1956) 171--197.
+\bibitem{Carlen2008} E.A. Carlen, M.C. Carvalho and M. Loss, Determination of
+the spectral gap for Kac's master equation and related stochastic evolution,
+\emph{Acta Math.} 191 (2003) 1--54.  % cite only if used; verify details

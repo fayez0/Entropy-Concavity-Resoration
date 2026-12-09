@@ -1,0 +1,63 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,lmodern,microtype,xcolor,hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\comment}[1]{\par\smallskip\textit{#1}\par}
+\newcommand{\reply}{\textbf{Response.} }
+\begin{document}
+\begin{center}
+{\Large\bfseries Response to the referees}\\[5pt]
+Manuscript NPB-D-26-02515\\
+\textit{Entropy Concavity Near Gaussian Equilibrium under Gaussian Thermalization}\\[3pt]
+Fayez Abu-Ajamieh
+\end{center}
+
+Dear Editor and Referees,
+
+I thank both referees for their careful reading of the manuscript and constructive comments. I agree that the original wording overinterpreted the sufficient concavity estimate for the fourth-Hermite family. The revised manuscript clarifies the scope of this result and strengthens the justification of the endpoint formula for nonsmooth generalized Gaussians. I have also updated the notation, figure captions, and discussion of related work. The detailed responses are given below.
+
+\section*{Reviewer 1}
+\comment{The contribution is incremental and does not make appreciable progress toward the general problem.}
+\reply I appreciate this assessment. The manuscript is not intended as a solution to the unrestricted symmetric entropy-concavity problem. Its principal results are an exact endpoint-curvature identity in terms of score derivatives and the fourth cumulant, its weak-regularity extension, quantitative exclusion regions for endpoint obstructions after half smoothing, a nonlinear neighborhood for the auxiliary inequality, and an explicit all-mixing curvature bound for a particular non-Gaussian family. I have narrowed the title, abstract, introduction and discussion to these specific contributions and removed wording implying a general restoration theorem. I recognize that these changes clarify the scope rather than establishing a new general concavity theorem.
+
+\comment{Theorem 8.1 also guarantees concavity for sufficiently small $a$ even at $q=1$, so the interpretation as noise-induced restoration is questionable.}
+\reply I agree. The proof uses the effective amplitude $\epsilon=aq^2\leq1/256$. Theorem 8.1 has therefore been restated for $0<a\leq10^{-2}$, $0<q\leq1$ and $aq^2\leq1/256$, with the original curvature estimate unchanged. In particular,
+\[
+ F_{a,q}''(t)\leq-\frac{a^2q^4}{10}<0,\qquad 0<t<1,
+\]
+for this domain. Concavity holds without noise for $a\leq1/256$. For larger amplitudes, the theorem supplies a sufficient smoothing condition, but it does not show that the initial state was nonconcave. The title and the interpretation throughout the paper now reflect this distinction.
+
+\comment{Reference [2] constructs counterexamples matching arbitrarily high-order moments; why is the fourth-Hermite calculation important?}
+\reply The fourth Hermite mode is the first symmetric deviation from a Gaussian after fixing normalization, mean and variance, and is the familiar leading kurtosis correction in near-equilibrium kinetic theory. Its role here is to provide an explicit all-mixing curvature bound in one physically motivated family, not to capture all possible higher-mode obstructions. Indeed, the relative density of this family is unbounded with respect to the Gaussian and it lies outside a bounded Gaussian-relative neighborhood. Counterexamples matching the fourth moment exactly need not be captured by this family. I have made these distinctions explicit in Sections 1 and 10 and updated Ref. [2] to the version discussing symmetric moment-matched counterexamples.
+
+\newpage
+\section*{Reviewer 2}
+\comment{Appendix A: justify the interchange of the regularization limit and the second-order entropy difference quotient.}
+\reply I agree that convergence of the three quantities in Eq.~(3.2) is not, by itself, sufficient to justify the interchange. The revised Appendix A avoids that interchange. For the original generalized-Gaussian density $f$, it writes $g_r=\mathbb E f(\cdot-rY)$, with $r^2=t/(1-t)$, and uses
+\[
+ h(g_r)-h(f)=\mathbb E[V(X+rY)-V(X)]-D(g_r\Vert f).
+\]
+The condition $p>3/2$ gives $f''\in L^2(dx/f)$. A weighted translation estimate yields $(g_r-f)/r^2\to f''/2$ and $(\partial_r g_r)/r\to f''$ in this space. The relative-entropy expansion is consequently controlled by strong weighted $L^2$ convergence; the cross-entropy expansion is obtained using the weak second derivatives of $V$ and $f$. The revised proof also controls the differentiated expansion, so that the right second derivative, rather than only its second-order difference coefficient, equals the expression in Lemma 3.2. The lemma and the subsequent generalized-Gaussian result are unchanged in scope.
+
+\comment{Define $P_a$ before Eq. (8.2) and make the density notation in Eqs. (1.5) and (8.1) consistent.}
+\reply The definition $P_a(x)=1+a\mathrm{He}_4(x)$ is now included before Eq.~(8.2). The density is denoted by $p_a$ consistently in the relevant sections.
+
+\comment{Specify $a$ in Figure 4 and explain why Figure 5 displays only half of the interval.}
+\reply Figure 4 now specifies the perturbation amplitude $a=10^{-2}$. The Figure 5 caption explains that the two independent inputs have the same distribution, so $F_{a,q}(t)=F_{a,q}(1-t)$; it therefore suffices to display the first half of the interval.
+
+\comment{Proofreading corrections in Sections 1, 6, 10 and the Acknowledgments.}
+\reply These corrections have been incorporated: the OU contribution to the curvature is nonpositive; the operator $H=-L$ is explicitly identified as self-adjoint and nonnegative; the duplicated phrase has been replaced with ``Fisher-information quantities''; and the disclosure is headed ``Disclosure of AI use''. Related wording has also been checked for consistency with the revised interpretation.
+
+\comment{Clarify whether Gaussian noise genuinely restores previously lost concavity and whether $q=5/8$ is a threshold.}
+\reply The referee is correct. The amplitude-dependent sufficient bound is
+\[
+ q_{\mathrm{cert}}(a)=\min\left\{1,\frac{1}{16\sqrt a}\right\}.
+\]
+At the maximal amplitude $a=10^{-2}$, it gives $5/8$; for $a\leq1/256$, it equals one. Neither this curve nor $5/8$ is claimed to be sharp. No sign change at the boundary of the certified region is demonstrated. The revised theorem, the paragraph following its proof and Section 10 explicitly explain this point, including the unthermalized limit. The title now describes entropy concavity under Gaussian thermalization rather than asserting restoration.
+
+Thank you again for the comments, which have helped improve the precision and presentation of the work.
+
+Sincerely,\\
+Fayez Abu-Ajamieh
+\end{document}

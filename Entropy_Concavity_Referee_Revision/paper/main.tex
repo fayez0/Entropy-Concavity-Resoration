@@ -1,0 +1,995 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage{jheppub}
+\usepackage{amsthm,mathtools,bm,booktabs,array,microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\He}{\mathrm{He}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\phiG}{\varphi}
+\newcommand{\kfour}{\kappa_4}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+
+\title{Entropy Concavity Near Gaussian Equilibrium under Gaussian Thermalization}
+\author{Fayez Abu-Ajamieh$^1$,}
+\affiliation{$^1$Formerly: The Indian Institute of Science, Bangalore, India}
+\emailAdd{fayezabuajamieh@gmail.com}
+
+\abstract{We study sufficient conditions for entropy concavity in one-dimensional nonequilibrium states relaxing toward a Gaussian thermal equilibrium. A partially thermalized state is modeled by $X_q=\sqrt q\,X+\sqrt{1-q}\,G$, where $G$ is Gaussian equilibrium noise and $q$ is the retained signal fraction. For two independently prepared copies we ask when the entropy of the mixed state $h(\sqrt{1-t}\,X_q+\sqrt t\,Y_q)$ is concave in the mixing parameter. The problem is motivated by entropy geometry along Ornstein--Uhlenbeck/Fokker--Planck relaxation, where the relative score is the nonequilibrium thermodynamic force and relative Fisher information is entropy-production rate. We derive an exact symmetric endpoint-curvature formula, separating a nonpositive Ornstein--Uhlenbeck contribution to the curvature from a fourth-cumulant correction, and extend it to nonsmooth generalized-Gaussian states $e^{-a|x|^p}$ for $p>3/2$. For half thermalization of a symmetric log-concave input, posterior-variance identities give a quantitative outer-region theorem confining any endpoint obstruction to two explicitly bounded near-equilibrium sectors. We also give spectral and MMSE reformulations of the auxiliary inequality $A\ge2\delta$, prove it in an explicit nonlinear neighborhood of Gaussian equilibrium, and show how it sharpens the endpoint bounds. The main all-mixing result concerns the leading symmetric non-Gaussian Hermite mode: for $p_a=\phiG(1+a\He_4)$, $0<a\le10^{-2}$, we prove strict entropy concavity for every $0<t<1$ whenever $0<q\le1$ and $aq^2\le1/256$. This includes the uniform sufficient range $0<q\le5/8$ and the unthermalized limit for $a\le1/256$; no loss-and-recovery transition is asserted. Numerical searches over broader log-concave families are reported only as supporting evidence.}
+\keywords{nonequilibrium statistical mechanics, entropy production, Ornstein--Uhlenbeck relaxation, log-concavity, Fisher information, Hermite modes}
+\arxivnumber{}
+
+\begin{document}
+\maketitle
+\flushbottom
+
+
+\section{Introduction}
+
+Entropy production and relaxation to equilibrium are central themes in nonequilibrium statistical mechanics. In the simplest one-dimensional model, an overdamped degree of freedom in a quadratic confining potential evolves by the Ornstein--Uhlenbeck/Fokker--Planck equation
+\begin{equation}
+\partial_\tau p_\tau(x)=\partial_x(xp_\tau(x))+\partial_x^2p_\tau(x),
+\label{eq:fp-intro}
+\end{equation}
+whose stationary state is the Gaussian equilibrium density $\phiG(x)=(2\pi)^{-1/2}e^{-x^2/2}$. Along this flow, relative entropy and relative Fisher information quantify free-energy dissipation and its rate of decay; in physics language the relative score
+\begin{equation}
+s(x)=\partial_x\log\frac{p(x)}{\phiG(x)}
+\end{equation}
+acts as the thermodynamic force driving relaxation \cite{Risken1989,Seifert2012,Villani2009}. These quantities also appear naturally in information-theoretic Gaussian channels and in de Bruijn-type entropy identities \cite{GuoShamaiVerdu2005,ZhangAnantharamGeng2018}.
+
+This paper studies a related but different entropy-geometry question. Start from a symmetric nonequilibrium state $X$ with variance one and partially thermalize it by adding Gaussian bath noise,
+\begin{equation}
+X_q=\sqrt q\,X+\sqrt{1-q}\,G,
+\label{eq:thermalized-intro}
+\end{equation}
+where $0\le q\le1$ measures the fraction of the variance still carried by the initial state. Thus $q=1$ is the unthermalized state and $q=0$ is equilibrium. Given two independently prepared copies $X_q$ and $Y_q$, we ask whether the entropy of their linear mixture,
+\begin{equation}
+F_q(t)=h\!\left(\sqrt{1-t}\,X_q+\sqrt t\,Y_q\right),\qquad 0<t<1,
+\label{eq:physics-Fq}
+\end{equation}
+is concave in the mixing parameter $t$. Concavity expresses a stability property of entropy under coherent interpolation between two independent preparations.
+
+The same question also sits inside a recent mathematical problem. Ball, Nayar and Tkocz conjectured entropy concavity for weighted sums of independent log-concave random variables \cite{BallNayarTkocz2016}. Luo disproved the unrestricted conjecture and constructed symmetric counterexamples for $4/7<q\le1$, which can match arbitrarily many Gaussian moments \cite{Luo2026}. Here we study sufficient conditions for entropy concavity under Gaussian smoothing, with an emphasis on physically natural symmetric perturbations. Such conditions need not imply that concavity was absent before smoothing.
+
+The most physics-transparent perturbative family is obtained by expanding around equilibrium in Hermite modes. Symmetry removes odd modes, and the variance normalization removes the $\He_2$ mode. The first nontrivial even departure from a Maxwellian/Gaussian equilibrium is therefore
+\begin{equation}
+p_a(x)=\phiG(x)\bigl(1+a\He_4(x)\bigr),
+\label{eq:h4-intro}
+\end{equation}
+which is the analogue of the leading kurtosis/Sonine correction familiar from kinetic theory \cite{Grad1949,Cercignani1988}. A main theorem below proves strict entropy concavity for this family for every mixing fraction $0<t<1$ whenever $aq^2\le1/256$, including all $0<q\le5/8$ uniformly for $0<a\le10^{-2}$. The fourth Hermite mode is the leading symmetric correction, not a model of all near-Gaussian states: the moment-matched counterexamples of \cite{Luo2026} need not contain this mode. Our result supplies an explicit all-mixing bound for \eqref{eq:h4-intro} only.
+
+The rest of the paper develops the analytic structure behind these concavity results. First we derive an exact symmetric endpoint-curvature identity. It splits the curvature into a nonpositive Ornstein--Uhlenbeck contribution and a genuinely non-Gaussian fourth-cumulant correction. Second, we prove endpoint concavity for the whole generalized-Gaussian family $e^{-a|x|^p}$, including the nonsmooth range $3/2<p<3$ via a weak-regularity argument. Third, for half thermalization $U=(X+G)/\sqrt2$ of a symmetric log-concave input, posterior-variance identities give quantitative exclusion regions for endpoint obstructions. Fourth, an exact spectral/MMSE reformulation identifies the auxiliary inequality whose proof would further shrink the remaining near-equilibrium sector. Numerical searches are included only as validation and guidance, not as theorem-level evidence.
+
+
+The theorem-level results are summarized in table~\ref{tab:main-results}. The full symmetric log-concave conjecture is not proved here.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{p{0.27\textwidth}p{0.62\textwidth}}
+\toprule
+Result & Rigorous content \\
+\midrule
+Endpoint identity & Exact formula for $F''(0^+)$ separating the nonpositive OU contribution from a fourth-cumulant correction.\\
+Generalized Gaussians & Endpoint concavity for $f_p\propto e^{-a|x|^p}$, $p>3/2$, using a weak-regularity limit.\\
+Half-thermalized log-concave states & Quantitative outer-region exclusion theorem for endpoint obstructions.\\
+Spectral/MMSE reformulation & Exact representation of $A-2\delta$ and conditional improvement of the outer thresholds.\\
+Gaussian neighborhood & Proof of $A\ge2\delta$ for $\|p/\phiG-1\|_\infty\le0.1884695274\ldots$.\\
+Leading Hermite mode & Strict all-$t$ entropy concavity for $\phiG(1+a\He_4)$, $0<a\le10^{-2}$, $0<q\le1$, $aq^2\le1/256$.\\
+\bottomrule
+\end{tabular}
+\caption{Theorem-level results established in this work. Exploratory searches are deliberately excluded from the theorem list.}
+\label{tab:main-results}
+\end{table}
+
+\section{Thermalization setup and notation}
+
+The Gaussian smoothing in \eqref{eq:thermalized-intro} is exactly the time-$\tau$ Ornstein--Uhlenbeck semigroup after setting $q=e^{-2\tau}$:
+\begin{equation}
+p_q=\mathrm{Law}\left(e^{-\tau}X+\sqrt{1-e^{-2\tau}}\,G\right).
+\end{equation}
+Thus small $q$ means long thermal contact with the Gaussian bath. The Hermite modes diagonalize this relaxation: a mode of degree $n$ is damped by $q^{n/2}$. In particular, the leading symmetric variance-preserving mode $\He_4$ is damped by $q^2$, a fact used exactly in section~\ref{sec:h4}.
+
+All logarithms are natural. Let $f$ be an even probability density on $\mathbb R$ with mean zero and variance one. Its score is
+\begin{equation}
+\rho(x)=\frac{f'(x)}{f(x)}=(\log f)'(x).
+\label{eq:score}
+\end{equation}
+When $f=e^{-V}/Z$, one has $\rho=-V'$. The fourth cumulant is
+\begin{equation}
+\kfour=\E [X^4]-3.
+\end{equation}
+We write
+\begin{equation}
+\phiG(x)=\frac{e^{-x^2/2}}{\sqrt{2\pi}}
+\end{equation}
+for the standard Gaussian density. The relative score of a variance-one density $p=r\phiG$ is
+\begin{equation}
+s=(\log r)'=(\log p)'+x.
+\label{eq:relative-score}
+\end{equation}
+Integration by parts gives
+\begin{equation}
+\E[X\rho(X)]=-1,
+\qquad
+\E[Xs(X)]=0.
+\label{eq:score-orthogonality}
+\end{equation}
+The second identity is an exact consequence of the variance normalization and will remove the first odd Gaussian mode in section~\ref{sec:local}.
+
+\section{Exact symmetric endpoint curvature}
+\label{sec:endpoint}
+
+\begin{theorem}[Smooth endpoint identity]
+\label{thm:smooth-endpoint}
+Let $X,Y$ be independent copies of a smooth strictly positive even variance-one random variable with density $f$ and score $\rho$. Assume sufficient decay for the integrations by parts below. Then
+\begin{equation}
+\boxed{
+F''(0^+)
+=-\frac12\E[(\rho'+1)^2]
+-\frac{\kfour}{12}
+\left(\E[(\rho')^2]-\frac13\E[\rho^4]\right).}
+\label{eq:endpoint-main}
+\end{equation}
+Equivalently, for $f=e^{-V}/Z$,
+\begin{equation}
+F''(0^+)
+=-\frac12\E[(V''-1)^2]
+-\frac{\kfour}{12}
+\left(\E[(V'')^2]-\frac13\E[(V')^4]\right).
+\label{eq:endpoint-V}
+\end{equation}
+\end{theorem}
+
+\paragraph{Derivation.}
+Set $t=u^2$ and write $Q(u)=F(u^2)$. Symmetry of $Y$ makes $Q$ even. For a smooth density the interpolated density has
+\begin{equation}
+p_u=f+c_2u^2+c_4u^4+O(u^6),
+\end{equation}
+where
+\begin{align}
+c_2&=\frac12(f+xf'+f''),\\
+2c_4&=\frac34f+\frac54xf'+\frac14x^2f''+\frac32f''+\frac12xf'''+\frac{\mu_4}{12}f'''',
+\end{align}
+and $\mu_4=\E [X^4]$. Differentiating the entropy gives
+\begin{equation}
+F''(0^+)=-\int (2c_4)\log f\,\dd x-\int \frac{c_2^2}{f}\,\dd x.
+\label{eq:entropy-second}
+\end{equation}
+The $\mu_4=3$ part is the normalized Ornstein--Uhlenbeck interpolation and equals
+\begin{equation}
+-\frac12\E[(\rho'+1)^2].
+\end{equation}
+The remaining fourth-cumulant term is
+\begin{equation}
+-\frac{\kfour}{12}\int f''''\log f\,\dd x.
+\end{equation}
+Two integrations by parts and
+\begin{equation}
+\E[\rho^2\rho']=-\frac13\E[\rho^4]
+\label{eq:score-id}
+\end{equation}
+give
+\begin{equation}
+\int f''''\log f
+=\E[(\rho')^2]-\frac13\E[\rho^4],
+\end{equation}
+which proves \eqref{eq:endpoint-main}.
+
+The smoothness hypothesis above is convenient but stronger than the integrability actually needed by the final formula. The following lemma is included because it is essential for the generalized-Gaussian application.
+
+\begin{lemma}[Weak-regularity extension for convex-power potentials]
+\label{lem:weak-gg}
+Let
+\begin{equation}
+f_p(x)=Z_p^{-1}e^{-a|x|^p},\qquad p>\frac32,
+\end{equation}
+with $a$ chosen so that $\E [X^2]=1$. Then $F_p''(0^+)$ exists and is given by \eqref{eq:endpoint-V}, with $V'=ap\,\mathrm{sgn}(x)|x|^{p-1}$ and $V''=ap(p-1)|x|^{p-2}$ almost everywhere.
+\end{lemma}
+
+\begin{proof}
+Use the smooth even convex approximation
+\begin{equation}
+V_{p,\varepsilon}(x)=a_\varepsilon(x^2+\varepsilon^2)^{p/2},
+\end{equation}
+where $a_\varepsilon$ is chosen so that the associated density has variance one. For $p>1$ these potentials are convex and smooth. As $\varepsilon\downarrow0$, $a_\varepsilon\to a$, the densities converge in $L^1$ with all polynomial moments needed below, and $V'_{p,\varepsilon}\to V'$ pointwise away from the origin. Moreover
+\begin{equation}
+|V''_{p,\varepsilon}(x)|^2
+\le C_p(x^2+\varepsilon^2)^{p-2}
+\end{equation}
+on compact sets. The right-hand side is uniformly locally integrable exactly when $p>3/2$. Exponential tails give uniform integrability at infinity. Thus
+\begin{equation}
+\E[(V''_{p,\varepsilon})^2]\to\E[(V'')^2],
+\qquad
+\E[(V'_{p,\varepsilon})^4]\to\E[(V')^4],
+\qquad
+\kappa_{4,\varepsilon}\to\kappa_4.
+\end{equation}
+These limits identify the candidate coefficient but do not by themselves justify interchanging the regularization limit and the entropy difference quotient. Appendix~\ref{app:weak} proves the second-order expansion and its differentiated form directly for the unregularized density, establishing the stated right second derivative. Importantly, no $O(u^6)$ remainder is asserted for $f_p$ itself: for non-even-integer $p$ the density need not be $C^4$ at the origin and noninteger powers of $t$ can appear beyond the $t^2$ term. Only the existence and value of $F''(0^+)$ are used here.
+\end{proof}
+
+Define
+\begin{equation}
+A:=\E[(\rho'+1)^2],
+\qquad
+B:=\E[(\rho')^2]-\frac13\E[\rho^4].
+\label{eq:AB}
+\end{equation}
+Then endpoint concavity is equivalent to
+\begin{equation}
+\boxed{\kfour B+6A\ge0.}
+\label{eq:scalar-target}
+\end{equation}
+
+\section{Generalized Gaussians and two false shortcuts}
+
+Consider the standardized generalized-Gaussian family
+\begin{equation}
+f_p(x)=Z_p^{-1}e^{-a|x|^p},\qquad p>\frac32.
+\end{equation}
+The moment formula is
+\begin{equation}
+\E|X|^r=a^{-r/p}\frac{\Gamma((r+1)/p)}{\Gamma(1/p)},
+\qquad
+a=\left[\frac{\Gamma(3/p)}{\Gamma(1/p)}\right]^{p/2}.
+\label{eq:ggmom}
+\end{equation}
+
+\begin{proposition}[Generalized-Gaussian endpoint concavity]
+\label{prop:gg}
+For every $p>3/2$,
+\begin{equation}
+F_p''(0^+)\le0,
+\end{equation}
+with equality only for the Gaussian member $p=2$.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{lem:weak-gg} justifies the endpoint formula throughout the stated range. Direct evaluation using \eqref{eq:ggmom} gives
+\begin{equation}
+B=C_p(2-p),
+\qquad
+C_p=a^{4/p}p^2(p-1)\frac{\Gamma(2-3/p)}{\Gamma(1/p)}>0.
+\end{equation}
+The standardized fourth moment is
+\begin{equation}
+\mu_4(p)=\frac{\Gamma(5/p)\Gamma(1/p)}{\Gamma(3/p)^2}.
+\end{equation}
+It is $>3$ for $p<2$, $=3$ at $p=2$, and $<3$ for $p>2$. Therefore $\mathrm{sign}(\kfour)=\mathrm{sign}(B)$ and $\kfour B\ge0$. Equation~\eqref{eq:endpoint-main} gives the result.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.72\textwidth]{generalized_gaussian_endpoint.pdf}
+\caption{Exact endpoint curvature for the standardized generalized-Gaussian family. The plotted formula is valid for all $p>3/2$ by lemma~\ref{lem:weak-gg}; the Gaussian member $p=2$ saturates the result.}
+\label{fig:gg}
+\end{figure}
+
+The master identity also rules out two tempting proof strategies. First, a pointwise posterior-covariance inequality can fail even when its density-weighted average has the correct sign. Second, the sign rule $\kfour B\ge0$ is not universal. A stable half-Gaussian-smoothed piecewise-convex example gives
+\begin{equation}
+\kfour=7.718249835618\times10^{-4},\qquad
+B=-3.206474139903\times10^{-4},
+\end{equation}
+while
+\begin{equation}
+A=3.925033377823\times10^{-3},\qquad
+F''(0^+)\simeq-1.9624961\times10^{-3}.
+\end{equation}
+This is a numerical diagnostic, not a theorem, but it shows that the target is genuinely \eqref{eq:scalar-target} rather than a stronger sign statement.
+
+\section{Half-Gaussian smoothing and the outer-region theorem}
+\label{sec:outer}
+
+Let $X$ be symmetric log-concave with mean zero and variance one and put
+\begin{equation}
+U=\frac{X+G}{\sqrt2}.
+\label{eq:halfnoise}
+\end{equation}
+Let the density of $U$ be $f=e^{-V}/Z$ and define
+\begin{equation}
+g=V''=-\rho',\qquad h=g-1.
+\end{equation}
+If
+\begin{equation}
+v(z)=\Var(X\mid X+G=z),
+\end{equation}
+then Gaussian-channel differentiation identities \cite{DytsoPoorShamai2021} give
+\begin{equation}
+g(U)=2(1-v(X+G)).
+\label{eq:posterior-g}
+\end{equation}
+The posterior is $1$-strongly log-concave. Brascamp--Lieb therefore gives $0\le v\le1$ \cite{BrascampLieb1976,SaumardWellner2014}, so
+\begin{equation}
+0\le g\le2,\qquad |h|\le1.
+\label{eq:g-bounds}
+\end{equation}
+Since $A=\E [h^2]$, set
+\begin{equation}
+I=\E[\rho^2]=\E [g],
+\qquad
+\delta=I-1=\E [h].
+\end{equation}
+Then
+\begin{equation}
+\delta^2\le A.
+\label{eq:deltabound}
+\end{equation}
+If $K=\E [g^2]$, then
+\begin{equation}
+K=1+A+2\delta\le(1+\sqrt A)^2.
+\label{eq:Kbound}
+\end{equation}
+
+The correction $B$ has a centered form. From \eqref{eq:score-id},
+\begin{equation}
+\E[g\rho^2]=\frac13\E[\rho^4].
+\end{equation}
+Set $D=g-\rho^2$. Then $\E [D]=0$ and
+\begin{equation}
+B=\E[hD],
+\qquad
+\E [D^2]=2K-B.
+\end{equation}
+Therefore
+\begin{equation}
+\boxed{B^2\le A(2K-B).}
+\label{eq:centeredCS}
+\end{equation}
+
+The final input is a sharp fourth-moment window. For a symmetric variance-one log-concave random variable,
+\begin{equation}
+\frac95\le\E [X^4]\le6.
+\label{eq:sharp-fourth}
+\end{equation}
+These are sharp log-concave moment bounds; the extremal description follows from the log-concave moment problem of Eskenazis, Nayar and Tkocz \cite{EskenazisNayarTkocz2018Moments}. Since fourth cumulants add under independent convolution and scale homogeneously,
+\begin{equation}
+\kappa_4(U)=\frac14\kappa_4(X),
+\end{equation}
+so
+\begin{equation}
+\boxed{-\frac3{10}\le\kfour\le\frac34.}
+\label{eq:kurt-range}
+\end{equation}
+
+\begin{theorem}[Quantitative outer-region endpoint theorem]
+\label{thm:outer}
+For the half-Gaussian-smoothed density above, $F''(0^+)\le0$ in each of the following cases:
+\begin{enumerate}
+\item $\kfour B\ge0$;
+\item $\kfour>0$, $B<0$, and
+\begin{equation}
+A\ge A_+:=\frac{29+4\sqrt7}{729}=0.054297675232\ldots;
+\end{equation}
+\item $\kfour<0$, $B>0$, and
+\begin{equation}
+A\ge A_-:=\left(\frac{1+\sqrt{210}}{209}\right)^2=0.005493984879\ldots.
+\end{equation}
+\end{enumerate}
+Hence any endpoint counterexample must lie in one of two explicitly near-Gaussian sign-mismatch sectors.
+\end{theorem}
+
+\begin{proof}
+If $\kfour B\ge0$, equation~\eqref{eq:scalar-target} is immediate. Suppose $\kfour>0$ and $B=-b<0$. Equation~\eqref{eq:centeredCS} gives
+\begin{equation}
+b\le\frac{A+\sqrt{A^2+8AK}}2.
+\end{equation}
+With $x=\sqrt A$ and \eqref{eq:Kbound},
+\begin{equation}
+b\le\frac{x^2}{2}+\frac{x}{2}\sqrt{9x^2+16x+8}.
+\end{equation}
+Since $\kfour\le3/4$, it is enough to have $b\le8A$. This is equivalent to $27x^2-2x-1\ge0$, which yields $A_+$. The negative-kurtosis case is analogous: now
+\begin{equation}
+b\le-\frac{x^2}{2}+\frac{x}{2}\sqrt{9x^2+16x+8},
+\end{equation}
+and $|\kfour|\le3/10$ makes $b\le20A$ sufficient. This is equivalent to $209x^2-2x-1\ge0$ and yields $A_-$. 
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.75\textwidth]{outer_region.pdf}
+\caption{The outer-region theorem removes all sign-matched configurations and all sign-mismatched configurations above the indicated information-production thresholds.}
+\label{fig:outer}
+\end{figure}
+
+\section{Spectral and MMSE reformulations}
+\label{sec:spectral}
+
+Let $p=r\phiG$ be an even variance-one density and let $s=(\log r)'$. Define
+\begin{equation}
+\delta=\E_p[s^2],\qquad A=\E_p[(s')^2].
+\label{eq:deltaA}
+\end{equation}
+For the Langevin generator and its negative,
+\begin{equation}
+Lf=f''+(\log p)'f',\qquad H=-L,
+\end{equation}
+the operator $H=-L$ is self-adjoint and nonnegative in $L^2(p)$. Since $Hx=x-s$,
+\begin{equation}
+s=(I-H)x.
+\end{equation}
+Let $\nu$ be the spectral probability measure of $H$ generated by the coordinate $x$. Since $\E[X^2]=1$,
+\begin{equation}
+\int\lambda\,\dd\nu(\lambda)=\langle x,Hx\rangle=1.
+\end{equation}
+Moreover
+\begin{align}
+\delta&=\int(\lambda-1)^2\,\dd\nu(\lambda),\\
+A&=\int\lambda(\lambda-1)^2\,\dd\nu(\lambda),
+\end{align}
+so
+\begin{equation}
+\boxed{A-2\delta=\int(\lambda-2)(\lambda-1)^2\,\dd\nu(\lambda).}
+\label{eq:spectral}
+\end{equation}
+This explains why an ordinary spectral-gap estimate alone is insufficient: the sign depends on the coordinate-generated spectral mass relative to both $\lambda=1$ and $\lambda=2$.
+
+At half-Gaussian smoothing, \eqref{eq:posterior-g} gives $s'=2v-1$ and a direct calculation yields
+\begin{equation}
+\boxed{A-2\delta=4\E[v^2]-1.}
+\label{eq:mmse}
+\end{equation}
+Thus
+\begin{equation}
+A\ge2\delta
+\quad\Longleftrightarrow\quad
+\E\!\left[\Var(X\mid X+G)^2\right]\ge\frac14.
+\label{eq:mmse2}
+\end{equation}
+The Gaussian-channel identity $\frac{\dd}{\dd\mathrm{snr}}\mathrm{mmse}=-\E[v^2]$ \cite{GuoShamaiVerdu2005,DytsoPoorShamai2021} gives an equivalent slope formulation.
+
+The relevance of this auxiliary inequality to the endpoint problem is explicit:
+
+\begin{corollary}[Conditional sharpening of theorem~\ref{thm:outer}]
+\label{cor:conditional-outer}
+In addition to the assumptions of theorem~\ref{thm:outer}, suppose
+\begin{equation}
+A\ge2\delta.
+\label{eq:auxA2d}
+\end{equation}
+Then the two sign-mismatch thresholds improve to
+\begin{equation}
+\boxed{A\ge\frac1{26}\quad(\kfour>0,B<0),}
+\qquad
+\boxed{A\ge\frac1{208}\quad(\kfour<0,B>0).}
+\label{eq:improved-thresholds}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Equation~\eqref{eq:auxA2d} implies $2\delta\le A$ and hence
+\begin{equation}
+K=1+A+2\delta\le1+2A.
+\end{equation}
+Inserting this stronger estimate into \eqref{eq:centeredCS} and repeating the two one-variable bounds in theorem~\ref{thm:outer} gives $A\ge1/26$ and $A\ge1/208$, respectively.
+\end{proof}
+
+\section{A rigorous nonlinear neighborhood of the Gaussian}
+\label{sec:local}
+
+\begin{theorem}[Nonlinear Gaussian-neighborhood theorem]
+\label{thm:local}
+Let $p$ be even with mean zero and variance one, write $p=r\phiG$, and assume
+\begin{equation}
+\norm{r-1}_{\infty}\le\eta<1.
+\end{equation}
+If
+\begin{equation}
+2\eta^3-2\eta^2-5\eta+1\ge0,
+\label{eq:eta-poly}
+\end{equation}
+then
+\begin{equation}
+\boxed{\E_p[(s')^2]\ge2\E_p[s^2].}
+\end{equation}
+In particular this holds for
+\begin{equation}
+\boxed{\eta\le\eta_*=0.1884695274\ldots,}
+\end{equation}
+where $\eta_*$ is the unique root of \eqref{eq:eta-poly} in $(0,1)$.
+\end{theorem}
+
+\begin{proof}
+Let $M=\E_{\phiG}[s^2]$ and $c=\E_{\phiG}[xs]$. Since $s$ is odd, write $s=cx+u$ with $u$ odd and orthogonal to the first Hermite mode. The remaining odd Gaussian modes have degree at least three, so
+\begin{equation}
+\E_{\phiG}[(u')^2]\ge3\E_{\phiG}[u^2].
+\end{equation}
+Therefore
+\begin{equation}
+\E_{\phiG}[(s')^2]\ge3M-2c^2.
+\end{equation}
+The exact variance orthogonality \eqref{eq:score-orthogonality} gives
+\begin{equation}
+c=\E_{\phiG}[(1-r)xs],
+\end{equation}
+so $|c|\le\eta\sqrt M$. Hence
+\begin{equation}
+\E_{\phiG}[(s')^2]\ge(3-2\eta^2)M.
+\end{equation}
+Finally
+\begin{equation}
+\E_p[(s')^2]\ge(1-\eta)(3-2\eta^2)M,
+\qquad
+\E_p[s^2]\le(1+\eta)M.
+\end{equation}
+The factor two follows exactly when \eqref{eq:eta-poly} holds.
+\end{proof}
+
+Combining theorem~\ref{thm:local} with corollary~\ref{cor:conditional-outer} makes sections~\ref{sec:spectral}--\ref{sec:local} directly relevant to the endpoint theorem: inside this explicit Gaussian neighborhood, the outer-region constants improve from $(A_+,A_-)$ to $(1/26,1/208)$.
+
+\begin{remark}[Two different notions of ``near Gaussian'']
+The hypothesis of theorem~\ref{thm:local} is a global relative-density bound: $(1-\eta)\phiG\le p\le(1+\eta)\phiG$. It does \emph{not} include the fourth-Hermite family of section~\ref{sec:h4}, because for every $a>0$,
+\begin{equation}
+\left\|\frac{\phiG(1+a\He_4)}{\phiG}-1\right\|_\infty
+=a\|\He_4\|_\infty=\infty.
+\end{equation}
+Thus the local theorem and the Hermite theorem probe complementary perturbative regimes rather than nested neighborhoods.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.7\textwidth]{local_gaussian_threshold.pdf}
+\caption{The polynomial condition in theorem~\ref{thm:local}. The root is reported consistently as $\eta_*=0.1884695274\ldots$.}
+\label{fig:local}
+\end{figure}
+
+\section{Entropy concavity for the leading symmetric Hermite mode}
+\label{sec:h4}
+
+In kinetic theory and near-equilibrium statistical mechanics, deviations from a Maxwellian are often expanded in Hermite or Sonine modes. For an even state with fixed mass, mean and variance, the first possible non-Gaussian mode is the fourth Hermite polynomial. The next theorem is therefore a precise sufficient concavity result for the leading symmetric nonequilibrium correction.
+
+Let
+\begin{equation}
+\He_4(x)=x^4-6x^2+3,
+\qquad
+p_a(x)=\phiG(x)[1+a\He_4(x)],
+\qquad 0<a\le10^{-2}.
+\label{eq:h4family}
+\end{equation}
+Figure~\ref{fig:thermal-h4} shows the damping of this mode under Gaussian thermalization: after applying the $q$-smoothing, the relative density is $1+aq^2\He_4$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.74\textwidth]{thermalization_h4_profiles.pdf}
+\caption{Partial thermalization of the leading symmetric nonequilibrium mode at $a=10^{-2}$. The $\He_4$ amplitude is damped by $q^2$, so Gaussian noise rapidly suppresses the leading kurtosis distortion.}
+\label{fig:thermal-h4}
+\end{figure}
+
+Gaussian orthogonality gives mass one and variance one. Write $P_a(x)=1+a\He_4(x)$, so that $p_a=\phiG P_a$. Furthermore
+\begin{equation}
+P_a^2-P_aP_a''+(P_a')^2
+=a^2x^4[(x^2-4)^2+14]+2a(x^2-6)^2+1-54a+45a^2>0,
+\end{equation}
+so $p_a$ is globally strictly log-concave on the stated amplitude interval.
+
+\begin{theorem}[Uniform concavity for a fourth-Hermite family]
+\label{thm:h4}
+Let $U,V$ be independent copies of the $q$-smoothed version of \eqref{eq:h4family}. For every
+\begin{equation}
+0<a\le10^{-2},
+\qquad
+0<q\le1,\qquad aq^2\le\frac1{256},
+\qquad
+0<t<1,
+\end{equation}
+one has
+\begin{equation}
+\boxed{F_{a,q}''(t)\le-\frac{(aq^2)^2}{10}<0.}
+\label{eq:h4bound}
+\end{equation}
+In particular, strict concavity holds uniformly for $0<q\le5/8$ on the stated amplitude interval, and also for $q=1$ when $0<a\le1/256$.
+\end{theorem}
+
+\begin{proof}
+Put $\epsilon=aq^2$. By hypothesis,
+\begin{equation}
+0<\epsilon\le\frac1{256}.
+\end{equation}
+Let $z=t(1-t)$ and $S=(1-t)^2+t^2$. The output relative density is exactly
+\begin{equation}
+R=1+w,
+\qquad
+w=\epsilon S\He_4+\epsilon^2z^2\He_8,
+\label{eq:h4R}
+\end{equation}
+where
+\begin{equation}
+\He_8=x^8-28x^6+210x^4-420x^2+105.
+\end{equation}
+An orthogonal-change-of-variables representation gives
+\begin{equation}
+R\ge(1-6\epsilon)^2=:m>0.
+\end{equation}
+The entropy curvature is
+\begin{equation}
+F''=-\E_{\phiG}\!\left[w_{tt}\log(1+w)+\frac{w_t^2}{1+w}\right].
+\label{eq:h4curv}
+\end{equation}
+The exact quadratic piece is
+\begin{equation}
+Q_2=-192\epsilon^2(1-3z)-40320\epsilon^4z^2(6-28z)
+\le-48\epsilon^2+2520\epsilon^4.
+\label{eq:Q2}
+\end{equation}
+For $1+w\ge m$,
+\begin{equation}
+|\log(1+w)-w|\le\frac{w^2}{2m},
+\qquad
+\left|\frac1{1+w}-1\right|\le\frac{|w|}{m}.
+\end{equation}
+Writing $H=|\He_4|$ and $J_8=|\He_8|$ gives
+\begin{align}
+|w|&\le\epsilon\left(H+\frac{\epsilon}{16}J_8\right),\\
+|w_t|&\le\epsilon\left(2H+\frac{\epsilon}{5}J_8\right),\\
+|w_{tt}|&\le\epsilon(4H+2\epsilon J_8).
+\end{align}
+Consequently
+\begin{equation}
+\frac{|F''-Q_2|}{\epsilon^2}\le
+\frac{\epsilon}{(1-6\epsilon)^2}
+\left[
+6C_{30}+\frac{23}{10}\epsilon C_{21}
++\frac{713}{3200}\epsilon^2C_{12}
++\frac{41}{6400}\epsilon^3C_{03}
+\right].
+\label{eq:remainder-bound}
+\end{equation}
+The four absolute Gaussian moments are evaluated by splitting the real line at the real roots of $\He_4$ or $\He_8$ and integrating each polynomial-Gaussian piece with the standard recurrence for $\int x^n\phiG(x)\dd x$. The resulting values and conservative integer ceilings are shown in table~\ref{tab:h4moments}. In particular we may take
+\begin{equation}
+(C_{30},C_{21},C_{12},C_{03})=(1800,86000,13700000,4800000000).
+\end{equation}
+All coefficients in \eqref{eq:remainder-bound} are positive, so the upper bound is increasing in $\epsilon$. At $\epsilon=1/256$ the entire comparison is rational and gives
+\begin{equation}
+\frac{F''}{\epsilon^2}
+\le
+-\frac{3703371}{10240000}
+=-0.36165732421875
+<-\frac1{10}.
+\end{equation}
+This proves \eqref{eq:h4bound} on the stated parameter region.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Moment & root-split value & ceiling used & old Cauchy--Schwarz ceiling \\
+\midrule
+$\E|\He_4|^3$ & $1787.40340119$ & $1800$ & $2973$ \\
+$\E[\He_4^2|\He_8|]$ & $85636.3171956$ & $86000$ & $121821$ \\
+$\E[|\He_4|\He_8^2]$ & $13600577.4885$ & $13700000$ & $20195129$ \\
+$\E|\He_8|^3$ & $4773894164.964$ & $4800000000$ & $11892749013$ \\
+\bottomrule
+\end{tabular}
+\caption{Absolute Gaussian moments entering the exact $H_4$ certificate. The values come from piecewise polynomial-Gaussian integration between the real Hermite roots; the theorem uses only the conservative integer ceilings in the middle column. The last column shows why the original $q\le1/2$ certificate was artificially tight.}
+\label{tab:h4moments}
+\end{table}
+
+The conservative ceilings above actually keep the $-\epsilon^2/10$ certificate valid up to $q\simeq0.6265$ at $a=10^{-2}$; the simpler rational condition $aq^2\le1/256$ gives the sufficient bound $q\le q_{\rm cert}(a)=\min\{1,1/(16\sqrt a)\}$. In particular, $q=5/8$ is the uniform sufficient value at $a=10^{-2}$, not a physical or sharp threshold. For $a\le1/256$ concavity holds even without thermalization. At larger $a$ the theorem guarantees concavity after sufficient smoothing, but it does not establish nonconcavity before smoothing. It does not settle the general symmetric problem.
+
+This family is not a Gaussian scale mixture. Indeed $\E[\He_8(X)]=0$ but $\E[\He_4(X)]=24a>0$. If $X=SG$ with $S\ge0$ independent of a standard Gaussian $G$, then $\E[\He_8(SG)]=105\E[(S^2-1)^4]$, whose vanishing forces $S^2=1$ almost surely.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.74\textwidth]{h4_curvature.pdf}
+\caption{Direct quadrature for the fourth-Hermite family at $a=10^{-2}$ for three signal fractions: $q=1/2$, $q=4/7$, and the uniform sufficient value $q=5/8$. By exchange symmetry of the i.i.d. inputs, $F_{a,q}(t)=F_{a,q}(1-t)$; only $0\le t\le1/2$ is shown. These curves illustrate the result; the sign theorem itself follows from the analytic certificate above.}
+\label{fig:h4}
+\end{figure}
+
+\section{Numerical evidence and validation}
+\label{sec:numerics}
+
+The ancillary code bundle also contains exploratory searches over finite Hermite expansions and over even convex piecewise-quadratic potentials. These searches are deliberately separated from the theorem statements. The Hermite scan tests positivity and log-concavity on a finite spatial grid and therefore cannot certify global admissibility; the piecewise-convex scan imposes convexity structurally but still evaluates entropy curvature numerically. In the larger endpoint scan no positive curvature was found among $5000$ random symmetric convex-potential inputs at half-Gaussian smoothing. The sign-mismatch example quoted above was stable under quadrature refinement and an independent Fourier implementation.
+
+The numerical layer has three purposes only: validation of analytic formulas, discovery of false shortcuts, and identification of parameter regions where a rigorous theorem might be sharpened. It is not used to infer universal concavity.
+
+\section{Discussion and outlook}
+
+From the statistical-physics perspective, the results give sufficient conditions for entropy concavity under contact with a Gaussian heat bath. The strongest all-mixing theorem concerns the leading parity-even nonequilibrium mode around equilibrium and bounds the effective amplitude by $aq^2\le1/256$. Small-amplitude members are already concave at $q=1$; the theorem does not demonstrate that Gaussian noise restores previously lost concavity.
+
+The exact endpoint identity \eqref{eq:endpoint-main} turns the symmetric weighted-sum problem into the scalar inequality \eqref{eq:scalar-target}. The weak-regularity lemma is important here: generalized Gaussians with $3/2<p<3$ do not satisfy the naive $C^4$ density expansion at the origin, yet the endpoint quadratic coefficient remains finite and is controlled by the $L^2(f)$ curvature of the potential. Thus the positive generalized-Gaussian result is not an artifact of an unjustified smooth Taylor series.
+
+The half-Gaussian outer theorem shows that any endpoint obstruction must be simultaneously sign-mismatched and close to Gaussian in the information-production variable $A$. Sections~\ref{sec:spectral}--\ref{sec:local} then isolate the auxiliary inequality $A\ge2\delta$, identify it with a spectral moment and an MMSE-slope bound, and make its relevance explicit through corollary~\ref{cor:conditional-outer}. The global $L^\infty$ Gaussian neighborhood and the fourth-Hermite amplitude family are intentionally complementary: neither contains the other.
+
+The fourth-Hermite theorem gives an explicit curvature estimate for all mixing weights. The improved root-split absolute moments yield the sufficient condition $aq^2\le1/256$. The family is not a Gaussian scale mixture and lies outside the bounded relative-density neighborhood of section~\ref{sec:local}. Its physical relevance is as a leading kurtosis correction to equilibrium, not as a reduction of the general problem to the fourth moment. The counterexamples of \cite{Luo2026} that match the Gaussian fourth moment, or higher moments, are outside this one-mode family.
+
+We do not claim that the full symmetric conjecture is solved. The remaining challenge is to convert the structural posterior, spectral and Fisher-information quantities into a global inequality without imposing either a relative-density $L^\infty$ bound or a finite-dimensional Hermite ansatz.
+
+\acknowledgments
+We used computer algebra and numerical experiments for verification and exploration. Every theorem statement in the paper is supported by an analytic proof or an explicit reproducible certificate; exploratory searches are labeled separately. {\it Disclosure of AI use}: Parts of the numerical cross-checks, the figures and the editing of the text were carried out with the help of an AI assistant (ChatGPT); all results were checked by the author, who takes full responsibility for the content.
+
+\appendix
+\section{Weak-regularity endpoint limit for generalized Gaussians}
+\label{app:weak}
+
+Let $f(x)=Z_p^{-1}\exp(-V(x))$, where $V(x)=a|x|^p$, $p>3/2$, and $a$ is chosen such that $X\sim f$ has unit variance. Our purpose is to establish the endpoint expansion directly for the unregularized density, without interchanging a regularization limit with a second-order difference quotient.
+
+Although the classical second derivative of $f$ may be singular at the origin, its weak derivative exists as a locally integrable function and is given by $f''=f[(V')^2-V'']$. In particular,
+\begin{equation}
+K:=\int_{\mathbb R}\frac{(f'')^2}{f}\,\dd x<\infty.
+\end{equation}
+To see this, note that $V'=ap\,\mathrm{sgn}(x)|x|^{p-1}$ and $V''=ap(p-1)|x|^{p-2}$ almost everywhere. Since $V'$ is continuous at the origin, no additional delta-function contribution arises in the weak second derivative. The only possible singularity in $f''$ is proportional to $|x|^{p-2}$ near the origin. Its square is locally integrable provided that $2p-4>-1$, which explains the restriction $p>3/2$. At infinity, the exponential decay of $f$ controls all power-law factors.
+
+Let $Y$ be an independent copy of $X$, and denote the density of $X+rY$, for $r\geq0$, by
+\[
+g_r(x)=\E[f(x-rY)].
+\]
+To expand $g_r$ around $r=0$, we need to control translations of the derivatives of $f$. For this purpose, we introduce the weighted norm
+\[
+\|u\|_f^2=\int_{\mathbb R}\frac{|u(x)|^2}{f(x)}\,\dd x.
+\]
+We first establish that, for $j=1,2$,
+\[
+\lim_{h\to0}\|f^{(j)}(\cdot-h)-f^{(j)}\|_f=0.
+\]
+Unlike ordinary $L^2$ translation continuity, this statement requires control of the exponentially growing weight $1/f$ at infinity.
+
+By convexity of $|x|^p$, or equivalently by Young's inequality, we have
+\begin{equation}
+|y+h|^p\leq\tfrac32|y|^p+C_p|h|^p,
+\end{equation}
+where $C_p$ is a positive constant depending only on $p$. The coefficient $3/2$ is chosen for convenience; any fixed coefficient strictly between one and two would suffice.
+
+Writing $f^{(j)}=P_j f$, with $P_1=-V'$ and $P_2=(V')^2-V''$, and changing variables to $y=x-h$, we obtain
+\[
+\begin{aligned}
+\|f^{(j)}(\cdot-h)\|_f^2
+&=\int_{\mathbb R}
+\frac{|f^{(j)}(y)|^2}{f(y+h)}\,\dd y\\
+&=\frac{1}{Z_p}\int_{\mathbb R}|P_j(y)|^2
+e^{-2a|y|^p+a|y+h|^p}\,\dd y\\
+&\leq \frac{e^{aC_p|h|^p}}{Z_p}
+\int_{\mathbb R}|P_j(y)|^2e^{-a|y|^p/2}\,\dd y.
+\end{aligned}
+\]
+The remaining integral is finite for $p>3/2$. Consequently,
+\begin{equation}
+\|f^{(j)}(\cdot-h)\|_f^2
+\leq C\exp(C|h|^p),\qquad j=1,2.
+\end{equation}
+Here and below, the positive constants may depend on $p$ and $a$, but not on the translation parameter $h$.
+
+To establish translation continuity, we split the integration domain into a compact interval $[-R,R]$ and its complement. For $|h|\leq1$, the integrable majorants obtained above are independent of $h$: they consist of power-law factors, including $|y|^{2p-4}$ for $j=2$, multiplied by $e^{-a|y|^p/2}$. Since $|x|>R$ implies $|y|=|x-h|>R-1$, these majorants allow us to make the tail contributions arbitrarily small by increasing $R$, uniformly in $h$.
+
+On the compact interval $[-R,R]$, the weight $1/f$ is bounded by $Z_p e^{aR^p}$. Ordinary $L^2$ translation continuity therefore applies to both derivatives, including at the possible singularity of $f''$. Combining the compact and tail estimates establishes the desired continuity in the weighted norm.
+
+We can now expand $g_r$ using the integral Taylor formula. Since $f'$ is locally absolutely continuous, the formula remains valid with the weak second derivative:
+\[
+\begin{aligned}
+f(x-rY)={}&f(x)-rYf'(x)\\
+&+r^2Y^2\int_0^1(1-s)f''(x-srY)\,\dd s.
+\end{aligned}
+\]
+Taking the expectation eliminates the linear term because $\E Y=0$. Similarly, differentiating $g_r$ with respect to $r$ and applying the integral Taylor formula to $f'$ gives the corresponding expansion of $\partial_r g_r$. Using $\E Y^2=1$, we obtain
+\begin{align}
+\frac{g_r-f}{r^2}
+&=\E\left[Y^2\int_0^1(1-s)f''(\cdot-srY)\,\dd s\right]
+\longrightarrow \tfrac12 f'',\\
+\frac{\partial_r g_r}{r}
+&=\E\left[Y^2\int_0^1 f''(\cdot-srY)\,\dd s\right]
+\longrightarrow f''
+\end{align}
+in $L^2(dx/f)$ as $r\downarrow0$.
+
+For fixed $Y$ and $s$, these limits follow from the weighted translation continuity established above. To justify taking the limit inside the expectation, note that the weighted norm of the integrand is bounded by a constant times $Y^2\exp(Cr^p|Y|^p)$. Its expectation is finite uniformly for sufficiently small $r$, since the density of $Y$ decays as $\exp(-a|Y|^p)$. Dominated convergence therefore applies. Differentiation of $g_r$ in the weighted space is justified by the analogous translation estimate for $f'$.
+
+Rather than expanding $\log g_r$ directly, it is convenient to separate the entropy difference into two contributions. Using $\log f=-V-\log Z_p$ and the normalization of both densities, we obtain the exact decomposition
+\begin{equation}
+h(g_r)-h(f)=\E[V(X+rY)-V(X)]-D(g_r\Vert f).
+\end{equation}
+We shall expand the potential contribution and the relative entropy separately.
+
+Consider first the relative entropy. Introducing the relative density perturbation $u_r=(g_r-f)/f$, we have $g_r=f(1+u_r)$. Since $\int f u_r\,\dd x=0$, the relative entropy can be written as
+\[
+D(g_r\Vert f)=\int_{\mathbb R}f\,\psi(u_r)\,\dd x,
+\]
+where $\psi(u)=(1+u)\log(1+u)-u$. For $u\geq-1$, convexity and the inequality $\log(1+u)\leq u$ imply that $0\leq\psi(u)\leq u^2$. Furthermore, expanding around zero gives $\psi(u)/u^2\to1/2$ as $u\to0$.
+
+The density expansion established above implies that
+\[
+\frac{u_r}{r^2}\longrightarrow\frac{f''}{2f}
+\qquad\text{in }L^2(f\,\dd x).
+\]
+Strong $L^2$ convergence implies convergence of the squares in $L^1(f\,\dd x)$, and hence
+\[
+\frac{u_r^2}{r^4}\longrightarrow
+\frac{(f'')^2}{4f^2}
+\qquad\text{in }L^1(f\,\dd x).
+\]
+We now write
+\[
+\frac{D(g_r\Vert f)}{r^4}
+=\int_{\mathbb R}f\,
+\frac{\psi(u_r)}{u_r^2}\,
+\frac{u_r^2}{r^4}\,\dd x,
+\]
+where the ratio at $u_r=0$ is defined by continuity. Since $u_r\to0$ in probability under $f\,\dd x$, the first factor $\psi(u_r)/u_r^2$ is bounded and converges in probability to $1/2$. The second factor converges strongly in $L^1$ and is therefore uniformly integrable. These properties justify taking the limit in the integral, even though $u_r$ need not be uniformly small over the entire real line. The limit is $K/8$, and consequently
+\begin{equation}
+D(g_r\Vert f)=\frac{r^4}{8}K+o(r^4).
+\end{equation}
+
+To establish the ordinary right second derivative of the entropy, we also need the differentiated expansion. This must be justified separately, since differentiating an $o(r^4)$ remainder does not necessarily yield an $o(r^3)$ remainder.
+
+We first show that the ratio $g_r/f$ is bounded below by a positive constant, uniformly in $x$ and $0\leq r\leq r_0$. When $x\geq r$, restrict the expectation defining $g_r$ to $Y\in[0,1]$. Then $|x-rY|\leq|x|$, so that $f(x-rY)\geq f(x)$ and
+\[
+\frac{g_r(x)}{f(x)}\geq\mathbb P(0\leq Y\leq1)>0.
+\]
+For $x\leq-r$, the same argument applies by restricting $Y$ to $[-1,0]$. Finally, when $|x|<r$, restricting the expectation to $|Y|\leq1$ gives $|x-rY|\leq2r_0$, and hence
+\[
+\frac{g_r(x)}{f(x)}
+\geq e^{-a(2r_0)^p}\mathbb P(|Y|\leq1)>0.
+\]
+Thus, there exists a constant $c>0$ such that $1+u_r=g_r/f\geq c$ throughout the stated range.
+
+On this range, the function $\log(1+u)/u$ is bounded and approaches one as $u\to0$. Combining this property with the strong weighted convergence of $u_r/r^2$ gives
+\[
+\frac{\log(1+u_r)}{r^2}
+\longrightarrow\frac{f''}{2f}
+\qquad\text{in }L^2(f\,\dd x).
+\]
+The same positive lower bound justifies differentiating the relative-entropy functional along the path $g_r$. Indeed, since $\psi''(u)=1/(1+u)$ is bounded along this path and along line segments between its densities, the Taylor remainder associated with an increment $\Delta g_r$ is bounded by a constant times $\|\Delta g_r\|_f^2$.
+
+Using the normalization of $g_r$, its relative-entropy derivative is therefore given by the integral of $(\partial_r g_r)\log(g_r/f)$. Dividing this integral by $r^3$ and using the strong $L^2(dx/f)$ convergence of $(\partial_r g_r)/r$ together with the strong $L^2(f\,\dd x)$ convergence of $\log(g_r/f)/r^2$, we obtain
+\begin{equation}
+\frac{\dd}{\dd r}D(g_r\Vert f)
+=\int_{\mathbb R}(\partial_r g_r)\log(g_r/f)\,\dd x
+=\frac{r^3}{2}K+o(r^3).
+\end{equation}
+The coefficient follows from the limiting integral $\tfrac12\int (f'')^2/f\,\dd x=K/2$.
+
+We next turn to the potential contribution. Define
+\[
+C(b)=\int_{\mathbb R}f(x)V(x+b)\,\dd x,
+\]
+so that $\E[V(X+rY)-V(X)]=\E[C(rY)-C(0)]$. Since both $f$ and $V$ are even, $C$ is also even.
+
+Although $V$ need not possess four classical derivatives, we can calculate the fourth derivative of $C$ by distributing the derivatives between $f$ and $V$. In particular, after taking two weak derivatives of $V$, we change variables to write
+\[
+C''(b)=\int_{\mathbb R}f(y-b)V''(y)\,\dd y.
+\]
+Taking the remaining two derivatives with respect to $b$ on $f$ gives
+\begin{equation}
+C^{(4)}(b)=\int_{\mathbb R}f''(x)V''(x+b)\,\dd x.
+\end{equation}
+In this way, only weak second derivatives of $f$ and $V$ are required.
+
+This expression defines a continuous function of $b$. On compact intervals, this follows from $V''\in L^2_{\rm loc}$, $f''\in L^2_{\rm loc}$, and continuity of translations in $L^2$. The tails are controlled by the exponential decay of $f''$. The same expression also shows that $C^{(4)}(b)$ has at most polynomial growth in $b$. For $p<2$, one separates the region $|x+b|<1$, where Cauchy--Schwarz controls the shifted singularity, from its complement, where $V''$ is bounded. For $p\geq2$, the result follows directly from the polynomial growth of $V''$. Since $Y$ has all polynomial moments, these bounds justify applying Taylor's formula and dominated convergence to both $C(rY)$ and $YC'(rY)$.
+
+It remains to evaluate the second and fourth derivatives of $C$ at the origin. Defining $I=\E[(V')^2]$, integration by parts gives
+\[
+C''(0)=\int_{\mathbb R}fV''\,\dd x
+=-\int_{\mathbb R}f'V'\,\dd x
+=\E[(V')^2]=I.
+\]
+For the fourth derivative, we use $f''=f[(V')^2-V'']$ and the integration-by-parts identity
+\[
+\E[(V')^2V'']
+=\frac13\int_{\mathbb R}f\,\frac{\dd}{\dd x}(V')^3\,\dd x
+=\frac13\E[(V')^4].
+\]
+Consequently,
+\begin{equation}
+\begin{aligned}
+C^{(4)}(0)
+&=\int_{\mathbb R}f''V''\,\dd x\\
+&=\E[((V')^2-V'')V'']\\
+&=\tfrac13\E[(V')^4]-\E[(V'')^2]=-B,
+\end{aligned}
+\end{equation}
+where $B$ is defined in \eqref{eq:AB}. The integration by parts is valid for the weak derivatives considered here. In particular, there is no boundary contribution at the origin, since $V'$ is continuous and vanishes there.
+
+Since $C$ is even, its odd derivatives vanish at the origin. Its Taylor expansion and the corresponding expansion of its derivative are therefore
+\[
+C(b)-C(0)=\frac I2b^2-\frac B{24}b^4+o(b^4),
+\]
+\[
+C'(b)=Ib-\frac B6b^3+o(b^3).
+\]
+Setting $b=rY$ and taking the expectation, with $\E Y^2=1$ and $\mu_4=\E Y^4$, gives
+\[
+\E[C(rY)-C(0)]
+=\frac I2r^2-\frac{\mu_4B}{24}r^4+o(r^4),
+\]
+and
+\[
+\E[YC'(rY)]
+=Ir-\frac{\mu_4B}{6}r^3+o(r^3).
+\]
+Combining these expressions with the relative-entropy expansion and its differentiated form, we obtain
+\begin{align}
+h(g_r)-h(f)
+&=\frac{I}{2}r^2-\left(\frac{\mu_4 B}{24}+\frac K8\right)r^4+o(r^4),\\
+\frac{\dd}{\dd r}h(g_r)
+&=Ir-\left(\frac{\mu_4 B}{6}+\frac K2\right)r^3+o(r^3).
+\end{align}
+
+Finally, we return to the original mixing parameter $t$. Since
+\[
+\sqrt{1-t}X+\sqrt tY=\sqrt{1-t}(X+rY),
+\qquad r^2=\frac{t}{1-t},
+\]
+the scaling property of differential entropy gives $F_p(t)=h(g_r)+\tfrac12\log(1-t)$. Using $r^2=t+t^2+O(t^3)$, $r^4=t^2+O(t^3)$, and $\log(1-t)=-t-t^2/2+O(t^3)$, we find
+\begin{equation}
+\begin{aligned}
+F_p(t)=F_p(0)+\frac{I-1}{2}t
++\left(\frac I2-\frac14-\frac{\mu_4 B}{24}
+-\frac K8\right)t^2+o(t^2).
+\end{aligned}
+\end{equation}
+
+Moreover, using $\dd r/\dd t=[2r(1-t)^2]^{-1}$ in the differentiated entropy expansion gives
+\[
+F_p'(t)=\frac{I-1}{2}
++\left(I-\frac12-\frac{\mu_4B}{12}-\frac K4\right)t
++o(t).
+\]
+The existence of this expansion establishes the ordinary right second derivative, rather than merely a second-order Peano coefficient. In particular,
+\[
+F_p''(0^+)=I-\frac12-\frac{\mu_4B}{12}-\frac K4.
+\]
+
+To recover the form of the endpoint identity, note that the integration-by-parts identity used above also gives
+\[
+\begin{aligned}
+K
+&=\E[((V')^2-V'')^2]\\
+&=\E[(V'')^2]+\tfrac13\E[(V')^4].
+\end{aligned}
+\]
+It follows that $K+B=2\E[(V'')^2]$. Using $\mu_4=3+\kappa_4$, we can thus write
+\[
+F_p''(0^+)=I-\frac12-\frac12\E[(V'')^2]
+-\frac{\kappa_4}{12}B.
+\]
+Finally, since $\E[V'']=I$, we have $A=\E[(V''-1)^2]=\E[(V'')^2]-2I+1$, and therefore
+\begin{equation}
+F_p''(0^+)=-\frac12 A-\frac{\kappa_4}{12}B,
+\end{equation}
+as claimed in lemma~\ref{lem:weak-gg}.
+
+The endpoint identity is therefore valid throughout the generalized-Gaussian family with $p>3/2$, including densities with a singular second derivative at the origin. The proof works directly with the weak derivatives of the unregularized density and requires neither a third nor a fourth classical derivative at the origin.
+
+\section{Useful integration-by-parts identities}
+For a smooth positive density $f$ with score $\rho=f'/f$ and adequate decay,
+\begin{equation}
+\E[\rho(X)\psi(X)]=-\E[\psi'(X)].
+\end{equation}
+Taking $\psi=\rho^3/3$ gives \eqref{eq:score-id}; taking $\psi=x$ gives $\E[X\rho]=-1$. When $f=e^{-V}/Z$, $\rho=-V'$ and $\E[V'']=\E[(V')^2]$.
+
+\section{Gaussian-channel identities at half smoothing}
+For $Z=X+G$ and $m(z)=\E[X\mid Z=z]$, Tweedie's identity gives
+\begin{equation}
+(\log p_Z)'(z)=m(z)-z.
+\end{equation}
+Differentiating and using $m'(z)=\Var(X\mid Z=z)$ gives
+\begin{equation}
+(\log p_Z)''(z)=v(z)-1.
+\end{equation}
+After rescaling $U=Z/\sqrt2$ this becomes \eqref{eq:posterior-g}. Higher conditional derivatives can be organized through posterior cumulants \cite{DytsoPoorShamai2021}.
+
+\section{Absolute-moment bookkeeping for theorem~\ref{thm:h4}}
+The four moments in table~\ref{tab:h4moments} are integrals of an absolute polynomial against a Gaussian. The sign can change only at roots of $\He_4$ or $\He_8$. On each sign interval the integrand is an ordinary polynomial times $\phiG$. For
+\begin{equation}
+I_n(a,b)=\int_a^b x^n\phiG(x)\,\dd x,
+\end{equation}
+the recurrence
+\begin{equation}
+I_n(a,b)=a^{n-1}\phiG(a)-b^{n-1}\phiG(b)+(n-1)I_{n-2}(a,b)
+\end{equation}
+reduces every piece to Gaussian boundary terms and $I_0$. The verifier evaluates the resulting finite expressions at high precision and checks the deliberately rounded integer ceilings. The positive roots used by the script are
+\begin{align}
+\He_4:&\quad 0.7419637843\ldots,\ 2.3344142183\ldots,\\
+\He_8:&\quad 0.5390798114\ldots,\ 1.6365190424\ldots,\ 2.8024858613\ldots,\ 4.1445471861\ldots.
+\end{align}
+The final theorem-level sign decision itself is rational at $\epsilon=1/256$.
+
+\input{references_manual.tex}
+\end{document}

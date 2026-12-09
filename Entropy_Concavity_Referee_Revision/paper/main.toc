@@ -1,0 +1,15 @@
+\contentsline {section}{\numberline {1}Introduction}{1}{section.1}%
+\contentsline {section}{\numberline {2}Thermalization setup and notation}{3}{section.2}%
+\contentsline {section}{\numberline {3}Exact symmetric endpoint curvature}{4}{section.3}%
+\contentsline {paragraph}{Derivation.}{4}{section*.2}%
+\contentsline {section}{\numberline {4}Generalized Gaussians and two false shortcuts}{6}{section.4}%
+\contentsline {section}{\numberline {5}Half-Gaussian smoothing and the outer-region theorem}{7}{section.5}%
+\contentsline {section}{\numberline {6}Spectral and MMSE reformulations}{9}{section.6}%
+\contentsline {section}{\numberline {7}A rigorous nonlinear neighborhood of the Gaussian}{11}{section.7}%
+\contentsline {section}{\numberline {8}Entropy concavity for the leading symmetric Hermite mode}{12}{section.8}%
+\contentsline {section}{\numberline {9}Numerical evidence and validation}{15}{section.9}%
+\contentsline {section}{\numberline {10}Discussion and outlook}{16}{section.10}%
+\contentsline {section}{\numberline {A}Weak-regularity endpoint limit for generalized Gaussians}{17}{appendix.A}%
+\contentsline {section}{\numberline {B}Useful integration-by-parts identities}{23}{appendix.B}%
+\contentsline {section}{\numberline {C}Gaussian-channel identities at half smoothing}{23}{appendix.C}%
+\contentsline {section}{\numberline {D}Absolute-moment bookkeeping for theorem\nobreakspace {}\ref {thm:h4}}{24}{appendix.D}%
